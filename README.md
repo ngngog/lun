@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# lun
 
-## Getting Started
+个人博客，基于 [Kirameku](https://github.com/Xinghongia/Kirameku) 改造的**纯静态版本**，部署在 GitHub Pages。
 
-First, run the development server:
+- 线上地址：https://ngngog.github.io/lun/
+- 技术栈：Next.js 16（`output: "export"`）+ Tailwind，构建产物为纯 HTML/CSS/JS
+- 没有后端、没有数据库；文章在构建时从 Markdown 编译成 JSON
+
+## 本地开发
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 打开 http://localhost:3000/lun/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 写文章
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+在 `content/posts/` 新建 `.md` 文件，顶部写 frontmatter：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```markdown
+---
+title: 文章标题
+date: 2026-12-03
+category: 随笔
+tags: [示例, 生活]
+description: 摘要
+cover: /images/42.webp
+is_pinned: false
+---
 
-## Learn More
+正文……
+```
 
-To learn more about Next.js, take a look at the following resources:
+提交并 push 到 `main` 后，GitHub Actions 会自动构建并发布，约 2–3 分钟上线。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 部署结构
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `.github/workflows/deploy.yml`：push `main` → 构建 → 上传 → 发布 Pages
+- `next.config.ts`：`basePath` 默认 `/lun`，可用环境变量 `NEXT_PUBLIC_BASE_PATH` 覆盖
+- `scripts/build-content.mjs`：Markdown → `data/generated/posts.json`
+- `lib/static-api.ts`：把原来的后端接口映射到本地静态数据
 
-## Deploy on Vercel
+## 已实现 / 未实现
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+已实现：首页、文章列表与详情、分类标签、归档、说说、友链、项目、收藏夹、照片墙、关于、Live2D 看板娘、暗色模式、全站搜索（前端）。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+未实现（原项目依赖后端）：评论、点赞、登录、后台管理、访客统计、小说阅读器、音乐歌单接口。
+
+评论可后续接 Giscus / Utterances（基于 GitHub Issues 或 Discussions）。
