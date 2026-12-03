@@ -45,6 +45,10 @@ function GithubIcon({ className }: { className?: string }) {
 
 const rotations = [-2, 1.5, -1, 2, -1.5, 1, -0.5, 1.5];
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/lun";
+const asset = (path: string) =>
+  /^(https?:|data:)/.test(path) ? path : `${BASE_PATH}${path}`;
+
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr);
   return `${d.getMonth() + 1}月${d.getDate()}日`;
@@ -343,7 +347,7 @@ export default function MomentsPage() {
                         <div className="p-3 md:p-5">
                           <div className="flex items-center justify-between mb-2 md:mb-3">
                             <div className="flex items-center gap-1.5 md:gap-2">
-                              <Image src="/images/hong.jpg" alt="avatar" width={24} height={24} className="rounded-full object-cover md:w-7 md:h-7" />
+                              <Image src={asset("/images/hong.jpg")} alt="avatar" width={24} height={24} className="rounded-full object-cover md:w-7 md:h-7" />
                               <span className="text-xs md:text-sm font-semibold text-slate-800 dark:text-slate-200">{siteConfig.authorName}</span>
                               <span className="text-[10px] md:text-xs text-slate-400">{relativeTime(moment.created_at)}</span>
                             </div>
@@ -357,11 +361,11 @@ export default function MomentsPage() {
                           {hasImages && (
                             <div className={`grid gap-1.5 md:gap-2 mb-3 md:mb-4 ${moment.images.length <= 2 ? "grid-cols-2" : "grid-cols-3"}`}>
                               {moment.images.map((img, idx) => {
-                                const photos: Photo[] = moment.images.map((url, pi) => ({ id: `${moment.id}-${pi}`, url, caption: "", orientation: "landscape" as const }));
+                                const photos: Photo[] = moment.images.map((url, pi) => ({ id: `${moment.id}-${pi}`, url: asset(url), caption: "", orientation: "landscape" as const }));
                                 return (
                                   <div key={idx} onClick={(e) => { e.stopPropagation(); setLightbox({ photos, index: idx }); }}
                                     className="relative rounded-lg md:rounded-xl overflow-hidden cursor-pointer group/img aspect-square">
-                                    <Image src={img} alt="" fill sizes="(max-width: 640px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover/img:scale-105" />
+                                    <Image src={asset(img)} alt="" fill sizes="(max-width: 640px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover/img:scale-105" />
                                   </div>
                                 );
                               })}
