@@ -306,7 +306,7 @@ export default function MomentsPage() {
             <div className="flex-1 h-px bg-gradient-to-r from-slate-200 dark:from-slate-700 to-transparent" />
           </div>
 
-          <div className="relative" style={{ minHeight: group.moments.length > 1 ? 100 + (group.moments.length - 1) * 18 : "auto" }}>
+          <div className="relative space-y-3 md:space-y-4">
             {group.moments.map((moment, i) => {
               const rot = rotations[i % rotations.length];
               const offsetX = i % 2 === 0 ? -4 : 4;
@@ -321,8 +321,8 @@ export default function MomentsPage() {
                   transition={{ type: "spring", stiffness: 300, damping: 25, delay: i * 0.05 }}
                   whileHover={!isExpanded && !onlyViewId ? { rotate: 0, x: 0, y: -4, scale: 1.01 } : undefined}
                   onClick={() => setExpandedId(isExpanded ? null : moment.id)}
-                  className={`${group.moments.length > 1 && !onlyViewId ? "absolute left-0 right-0" : "relative"} cursor-pointer`}
-                  style={{ zIndex: isExpanded ? 50 : group.moments.length - i, ...(group.moments.length > 1 && !onlyViewId ? { top: i * 18 } : {}) }}>
+                  className="relative cursor-pointer"
+                  style={{ zIndex: isExpanded ? 50 : group.moments.length - i }}>
                   <div className="rounded-2xl bg-white/50 dark:bg-slate-800/60 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-lg overflow-hidden transition-shadow duration-300 hover:shadow-xl">
                     {!isExpanded && !onlyViewId && (
                       <div className="px-3 py-3 md:px-5 md:py-4">
@@ -332,6 +332,9 @@ export default function MomentsPage() {
                           {hasImages && <span className="text-[10px] md:text-xs text-slate-400">📷</span>}
                         </div>
                         <p className="text-xs md:text-sm text-slate-700 dark:text-slate-300 line-clamp-2 leading-relaxed">{moment.content}</p>
+                        {(moment.content.length > 48 || hasImages) && (
+                          <span className="mt-1 inline-block text-[10px] md:text-xs text-sky-500/90">点击展开全文</span>
+                        )}
                       </div>
                     )}
 
@@ -460,13 +463,6 @@ export default function MomentsPage() {
           </div>
         </motion.div>
       ))}
-
-      <AnimatePresence>
-        {expandedId && !onlyViewId && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={() => setExpandedId(null)} className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40" />
-        )}
-      </AnimatePresence>
 
       <Lightbox photos={lightbox?.photos ?? []} index={lightbox?.index ?? 0} open={!!lightbox}
         onClose={() => setLightbox(null)}
