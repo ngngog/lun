@@ -43,21 +43,9 @@ is_pinned: false
 
 ## 已实现 / 未实现
 
-已实现：首页、文章列表与详情、分类标签、归档、说说、友链、项目、收藏夹、照片墙、关于、网页内宠物、暗色模式、全站搜索（前端）。
+已实现：首页、文章列表与详情、分类标签、归档、说说、友链、项目、收藏夹、照片墙、关于、暗色模式、全站搜索（前端）。
 
 未实现（原项目依赖后端）：评论、点赞、登录、后台管理、访客统计、小说阅读器、音乐歌单接口。
 
 评论可后续接 Giscus / Utterances（基于 GitHub Issues 或 Discussions）。
-
-## 网页内宠物
-
-右下角的小宠物，精灵素材来自 [`@linxin666/dsh-pet`](https://www.npmjs.com/package/@linxin666/dsh-pet)（MIT），共三只：
-
-- OUO 猫娘（MIT，作者 Pessimist0906）
-- 蓝喉蜂虎（素材 Apache-2.0）
-- 鲸鱼娘（素材 BSD-3-Clause）
-
-点一下摸头 +1 好感，面板里可以喂食 +3、改名、切换宠物、藏起来（右下角 🐾 召回），也可以直接拖动。状态存在浏览器 `localStorage` 的 `lun_dsh_pet_v1`，不上传服务器。
-
-原来的 Live2D 看板娘与 25 组模型已从仓库移除，备份在仓库外的 `E:\Blog\_backup\live2d-2026-12-04`，需要时可整体搬回 `public/live2d` 并恢复 `components/widgets/Live2D.tsx`。
 
