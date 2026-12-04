@@ -41,6 +41,16 @@ is_pinned: false
 - `scripts/build-content.mjs`：Markdown → `data/generated/posts.json`
 - `lib/static-api.ts`：把原来的后端接口映射到本地静态数据
 
+## 右下角宠物
+
+右下角是官方 [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet) 的「大肥鱼 / 鲸鱼娘」，不是 npm 上的精灵图版本。
+
+- 动画：官方仓库的 115 段 640×360 VP9-alpha WebM，放在 `public/dsh-pet/webm/`，共约 55.5MB；首屏只加载待机一段，其余点播时按需加载。
+- 交互：点击回应、拖拽换位/甩抛、睡觉/叫醒、随机小动作、固定碎碎念、切页反应、隐藏/召回，以及面板内 115 段动作点播。
+- 兼容：Chromium / Firefox 正常显示透明动画；Safari 和 iOS 不支持 WebM alpha，自动降级为 `public/dsh-pet/fallback.png` 静态立绘。
+- 授权：代码 MIT；角色形象「大肥鱼 / 鲸鱼娘」为 **CC BY-NC-SA 4.0**，原型「溟月」出自 B 站 [@上善无形](https://space.bilibili.com/4456176)，DeepSeek 版（女仆鲸鱼娘）设计出自 [@ZipZipPipe](https://space.bilibili.com/4168597)；非 DeepSeek 官方形象。本站为个人非商业博客；若以后加入广告、赞助等商业用途，需要重新评估授权。
+- 素材说明：`public/dsh-pet/README.md`。
+
 ## 已实现 / 未实现
 
 已实现：首页、文章列表与详情、分类标签、归档、说说、友链、项目、收藏夹、照片墙、关于、暗色模式、全站搜索（前端）。
