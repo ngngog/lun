@@ -61,7 +61,10 @@
       "rfbchristmas/k2_3301/normal",
       "rfbchristmas/k2_3301/destroy"
     ],
-    ["ro635_4504/normal", "ro635_4504/destroy"],
+    [
+      "ro635_4504/normal",
+      "ro635_4504/destroy"
+    ],
     [
       "ost14/ots14_1203/normal",
       "ost14/ots14_1203/destroy",
@@ -116,9 +119,17 @@
       "wa2000/wa2000_1108/normal",
       "wa2000/wa2000_1108/destroy"
     ],
-
-    ["leila", "madierda", "siluokayi", "xinxiya"],
-    ["ship/209_2", "ship/248_1", "ship/325_1"],
+    [
+      "leila",
+      "madierda",
+      "siluokayi",
+      "xinxiya"
+    ],
+    [
+      "ship/209_2",
+      "ship/248_1",
+      "ship/325_1"
+    ],
     [
       "95type/95type_405/normal",
       "95type/95type_405/destroy",
@@ -150,6 +161,18 @@
       "m4/m4 sopmod iimod/destroy"
     ],
     [
+      "shizuku"
+    ],
+    [
+      "wanko"
+    ],
+    [
+      "haruto"
+    ],
+    [
+      "miku"
+    ],
+    [
       "za/zastavam21_2104/normal",
       "za/zastavam21_2104/destroy",
       "za/zastavam21_4304/normal",
@@ -177,6 +200,10 @@
     "少女前线 Girls Frontline~ DSR50",
     "少女前线 Girls Frontline~ UMP9",
     "少女前线 Girls Frontline~ m4",
-    "少女前线 Girls Frontline~ zastavam21_4304"
+    "日常系 Shizuku~",
+    "兽耳 Wanko~",
+    "少年 Haruto~",
+    "初音未来 Miku~",
+    "少女前线~ zastavam21"
   ]
 }
